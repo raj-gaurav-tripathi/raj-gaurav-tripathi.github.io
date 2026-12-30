@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,25 +11,114 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="assets/hero-cv.webp" fetchpriority="high">
-  <meta name="description" content="Curriculum vitae of Raj Gaurav Tripathi: BS-MS physics student at IISER Kolkata, with an MS thesis in quantum foundations.">
+  <meta name="description" content="Curriculum vitae of Raj Gaurav Tripathi: BS–MS student in Physics at IISER Kolkata studying generalised contextuality via matrix factorisations.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CV — Raj Gaurav Tripathi">
-  <meta property="og:description" content="BS-MS physics student at IISER Kolkata; MS thesis on quantum contextuality.">
+  <meta property="og:description" content="Quantum foundations, the quantum nature of gravity and early-universe cosmology.">
   <meta property="og:url" content="https://raj-gaurav-tripathi.github.io/cv.html">
   <link rel="canonical" href="https://raj-gaurav-tripathi.github.io/cv.html">
   <title>CV — Raj Gaurav Tripathi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    @view-transition{navigation:auto}
-    .page-content{--ac:#1757ad;--mut:#5b6470;--wash:#f4f7fb}
-    .cv-top{margin:1em 0 .4em;padding:1em 1.2em;background:var(--wash);border-left:3px solid var(--ac)}
-    .cv-top p{margin:.35em 0}
-    .cv-top .cv-links{margin-top:.8em}
-    .cv-links a{margin-right:1.3em}
-    .cv-updated{margin:.2em 0 0;color:var(--mut);font-size:.9em}
-    .cv-note{margin:.4em 0 0;font-size:.95rem}
-    @media print{.skip-link,.site-header,.hero,.site-nav{display:none!important}}
+    @view-transition { navigation: auto }
+    .cv {
+      --cv-ink: #102d43;
+      --cv-blue: #1757ad;
+      --cv-muted: #526273;
+      --cv-rule: #ced9e4;
+      max-width: 67rem;
+      margin-inline: auto;
+      overflow-wrap: anywhere;
+      line-height: 1.62;
+    }
+    .cv h1, .cv h2, .cv h3 { color: var(--cv-ink); margin: 0; }
+    .cv h3 { font-size: 1.08rem; line-height: 1.4; }
+    .cv p { margin: 0; }
+    .cv p + p { margin-top: .62rem; }
+    .cv a { text-underline-offset: .18em; }
+    .cv-header, .cv-heading-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .8rem 1.2rem;
+    }
+    .cv .cv-updated, .cv .cv-meta, .cv .cv-date {
+      color: var(--cv-muted);
+      font-size: .94rem;
+    }
+    .cv .cv-date { text-align: left; font-weight: 600; }
+    .cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: var(--cv-ink);
+      color: white;
+      padding: .65rem 1rem;
+      border-radius: .3rem;
+      font-weight: 600;
+    }
+    .cv-download:hover { background: var(--nav-active, #1d425d); text-decoration: none; }
+    .cv-intro { margin-top: 1.25rem; max-width: 85ch; }
+    .cv .cv-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem 1.35rem;
+      font-weight: 500;
+      margin-top: .85rem;
+    }
+    .cv section { margin-top: 2.25rem; }
+    .cv .cv-heading-row {
+      border-bottom: 1px solid var(--cv-rule);
+      padding-bottom: .58rem;
+      margin-bottom: 1.25rem;
+    }
+    .cv-heading-row > a { font-size: .94rem; }
+    .cv .cv-entry {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.55rem;
+    }
+    .cv .cv-heading-row + .cv-entry { margin-top: 0; }
+    .cv .cv-entry > div { min-width: 0; }
+    .cv .cv-entry h3 + p { margin-top: .25rem; }
+    .cv .cv-thesis {
+      background: #f4f7fb;
+      border-left: 3px solid var(--cv-blue);
+      padding: 1.3rem 1.5rem 1.4rem;
+    }
+    .cv .cv-thesis p + p { margin-top: .95rem; }
+    .cv .cv-refs { border-top: 1px solid var(--cv-rule); margin-top: 1.2rem; padding-top: .9rem; }
+    .cv .cv-refs h4 { margin: 0; color: var(--cv-ink); }
+    .cv .cv-refs ol { padding-left: 1.35rem; margin: .4rem 0 0; font-size: .92rem; }
+    .cv .cv-refs li + li { margin-top: .35rem; }
+    .cv .cv-refs a, .cv .formula { white-space: nowrap; }
+    .cv dl { margin: 0; }
+    .cv dl > div {
+      display: grid;
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .cv dl > div + div { margin-top: .9rem; }
+    .cv dt { font-weight: 600; color: var(--cv-muted); }
+    .cv dd { margin: 0; }
+    @media (max-width: 800px) {
+      .cv .cv-entry, .cv dl > div { grid-template-columns: minmax(0, 1fr); gap: .24rem; }
+      .cv .cv-thesis { padding: 1rem; }
+      .cv .cv-date { font-size: .88rem; }
+      .cv .cv-heading-row { gap: .4rem .9rem; }
+      .cv .cv-links { gap: .45rem 1rem; }
+    }
+    @media print {
+      .skip-link,.site-header,.hero,.site-nav,.site-footer,.cv-download { display: none !important; }
+      .site-shell { margin: 0; width: 100%; }
+      body { background: white; font-size: 10pt; }
+      .page-content { padding: 0; }
+      .cv .cv-entry, .cv dl > div { display: block; break-inside: avoid; }
+      .cv .cv-heading-row { break-after: avoid; }
+    }
   </style>
 </head>
 
@@ -50,145 +139,176 @@
       <a href="index.html">Home</a>
       <a href="research.html">Research</a>
       <a href="notes.html">Notes</a>
-      <a class="active" href="cv.html">CV</a>
+      <a class="active" aria-current="page" href="cv.html">CV</a>
       <a href="blog.html">Blog</a>
     </nav>
 
     <main class="page-content" id="content">
-
-      <h1 class="panel-title">Curriculum Vitae</h1>
-
-      <div class="cv-top">
-        <p><strong>Research interests:</strong> quantum foundations (generalized noncontextuality and nonclassicality), the quantum nature of gravity, and early-universe cosmology.</p>
-        <p><strong>Currently:</strong> final-year BS-MS student in physics at IISER Kolkata, writing an MS thesis on quantum contextuality with Dr. Beata Zjawin (University of Gdańsk). Preparing PhD applications in quantum foundations.</p>
-        <p class="cv-links"><a href="mailto:rajgauravmirp@gmail.com">rajgauravmirp@gmail.com</a><a href="https://github.com/raj-gaurav-tripathi">GitHub</a><a href="research.html">Research</a><a href="notes.html">Notes and reports</a></p>
-      </div>
-      <p class="cv-updated">Last updated <time datetime="2026-10">October 2026</time>.</p>
-
-      <hr>
-
-      <h2 class="cv-heading">Education</h2>
-      <div class="cv-section">
-        <p class="cv-date">2022 – 2027</p>
-        <div>
-          <p><strong>BS-MS Dual Degree, Physics (Mathematics minor)</strong><br>
-          <a href="https://www.iiserkol.ac.in/web/">Indian Institute of Science Education and Research (IISER) Kolkata</a>. Expected 2027.</p>
-          <p class="cv-note"><strong>Physics courses:</strong> Advanced Quantum Mechanics, Quantum Field Theory, General Relativity &amp; Cosmology, Quantum Foundations, Statistical &amp; Thermal Physics, Many-body Physics &amp; Second Quantization, Scattering &amp; Particle Physics, Mathematical Methods &amp; Classical Dynamics, Computational Physics.</p>
-          <p class="cv-note"><strong>Mathematics courses:</strong> Real &amp; Functional Analysis, Topology &amp; Geometry of Manifolds (including differential topology), Geometry of Curves &amp; Surfaces, Algebra (groups and modules), Ordinary Differential Equations, Probability.</p>
+      <div class="cv">
+        <div class="cv-header">
+          <div>
+            <h1 class="panel-title">Curriculum Vitae</h1>
+            <p class="cv-updated">Last updated <time datetime="2026-12">December 2026</time></p>
+          </div>
+          <!-- Keep the full CV beside cv.html in the repository root. -->
+          <a class="cv-download" href="Raj-Gaurav-Tripathi-CV.pdf" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+            </svg>
+            Download CV (PDF)
+          </a>
         </div>
-      </div>
-
-      <hr>
-
-      <h2 class="cv-heading">Research Experience</h2>
-      <div class="cv-section">
-        <p class="cv-date">Aug 2026 – present</p>
-        <div>
-          <p><strong>MS thesis: Quantum contextuality</strong><br>
-          <em>Supervised remotely by Dr. Beata Zjawin, ICTQT, University of Gdańsk</em></p>
-          <p class="cv-note">Studying the typicality of generalized contextuality: how often randomly chosen states and measurements produce nonclassical statistics. Planned questions cover individual components (states, channels, sets of states), higher dimensions and subspace restrictions, and the link between contextuality and task advantage. <a href="research.html#contextuality">Full description on the Research page.</a></p>
+        <div class="cv-intro">
+          <p><strong>BS–MS student in Physics</strong> · IISER Kolkata · West Bengal, India</p>
+          <p><strong>Research interests</strong> · Quantum foundations (generalised noncontextuality and nonclassicality), the quantum nature of gravity, and early-universe cosmology.</p>
+          <p class="cv-links">
+            <a href="mailto:rajgauravmirp@gmail.com">rajgauravmirp@gmail.com</a>
+            <a href="https://github.com/raj-gaurav-tripathi">GitHub</a>
+            <a href="research.html">Research portfolio</a>
+            <a href="notes.html">Reports and notes</a>
+          </p>
         </div>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">Aug 2026 – present</p>
-        <div>
-          <p><strong>Independent project: entanglement through gravity in the CMB</strong><br>
-          <em>Discussions with Dr. Marios Christodoulou, IQOQI Vienna</em></p>
-          <p class="cv-note">Literature-stage study of whether the entanglement generated between inflationary perturbation modes could be witnessed in CMB data, and what a positive result would say about gravity. Working toward a conference poster. <a href="research.html#cmb">Details.</a></p>
-        </div>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">Jan – Jun 2026</p>
-        <div>
-          <p><strong>Cosmological magnetogenesis from ultralight dark matter</strong><br>
-          <em>Supervised by Prof. Koushik Dutta, IISER Kolkata</em></p>
-          <p class="cv-note">Studied recently proposed mechanisms by which oscillating axion-like and scalar ultralight dark matter generate cosmic magnetic fields through tachyonic (parametric-resonance) instabilities of the electromagnetic field after recombination. Worked through the derivations, including the background equations for a pseudoscalar coupled to electromagnetism by a Chern–Simons term, the Floquet-exponent resonance condition and the resulting magnetic-field power spectra, and connected the framework to CMB constraints on gauge-field production during inflation. Also studied the finite-conductivity critique of the mechanism and drafted follow-up proposals. <a href="research.html#magnetogenesis">Details</a> and derivation notes on the <a href="notes.html">Notes page</a>.</p>
-        </div>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">Jul – Dec 2025</p>
-        <div>
-          <p><strong>Inflationary cosmology research project</strong><br>
-          <em>Supervised by Prof. Koushik Dutta, IISER Kolkata</em></p>
-          <p class="cv-note">Theoretical study of cosmic inflation based on Baumann's <em>Cosmology</em>, alongside Susskind's Theoretical Minimum lectures on cosmology: the horizon and flatness problems, the shrinking comoving Hubble radius, scalar-field-driven models, the conditions for accelerated expansion, slow-roll dynamics, and the large-scale homogeneity of the CMB. <a href="notes.html#cosmology">Notes and slides.</a></p>
-        </div>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">Summer 2025</p>
-        <div>
-          <p><strong>Summer Research Fellow</strong><br>
-          <em>Nanophotonics Lab</em></p>
-          <p class="cv-note">Simulated spin and orbital angular momentum (SAM/OAM) effects and photon scattering in plasmonic crystals.</p>
-        </div>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">2024</p>
-        <div>
-          <p><strong>Research Intern</strong><br>
-          <em>Spintronics Lab</em></p>
-          <p class="cv-note">Fabricated and measured anisotropic magnetoresistance (AMR) in Permalloy thin films using e-beam evaporation and sputtering.</p>
-        </div>
-      </div>
 
-      <hr>
+        <section aria-labelledby="education">
+          <div class="cv-heading-row"><h2 id="education">Education</h2></div>
+          <div class="cv-entry">
+            <p class="cv-date">2022 – June 2027<br>(expected)</p>
+            <div>
+              <h3>BS–MS Dual Degree in Physics, minor in Mathematics</h3>
+              <p><a href="https://www.iiserkol.ac.in/web/">Indian Institute of Science Education and Research Kolkata</a>, India</p>
+              <p><strong>Physics</strong> · Quantum Foundations, Quantum Information Processing, Advanced Quantum Mechanics, Quantum Field Theory, General Relativity and Cosmology, Computational Physics.</p>
+              <p><strong>Mathematics</strong> · Real Analysis, Algebra, Topology, Geometry of Manifolds, Ordinary Differential Equations, Probability.</p>
+            </div>
+          </div>
+        </section>
 
-      <h2 class="cv-heading">Selected Projects</h2>
-      <div class="cv-section">
-        <p class="cv-date">Course and independent</p>
-        <ul>
-          <li><strong>Delayed Choice Quantum Eraser:</strong> Reproduced the theory of Kim et al. (1999); analyzed entanglement, which-path information, and causality in interference recovery.</li>
-          <li><strong>Fast and Slow Light in Dispersive Media:</strong> Analyzed group velocity control using EIT and dispersion; studied Kramers–Kronig relations and causality.</li>
-          <li><strong>Characterization via PPMS:</strong> Studied the architecture and measurement techniques of the Physical Property Measurement System, including heat capacity, transport, and AC/DC magnetometry.</li>
-          <li><strong>Geomagnetic storm analysis:</strong> Analyzed storms using OMNI solar wind data, Burton modeling, turbulence spectra, and machine-learning prediction of the Dst index.</li>
-          <li><strong>Lie Groups &amp; Algebras:</strong> Independent study from a physicist's perspective, covering continuous symmetries, generators, and representations.</li>
-          <li>Reports, notes and slides for most of these are on the <a href="notes.html">Notes page</a>.</li>
-        </ul>
+        <section aria-labelledby="experience">
+          <div class="cv-heading-row">
+            <h2 id="experience">Research Experience</h2>
+            <a href="research.html">Research portfolio</a>
+          </div>
+          <article class="cv-entry cv-thesis" id="contextuality">
+            <p class="cv-date">Aug 2026 – present</p>
+            <div>
+              <h3>MS thesis in Generalised Contextuality via Matrix Factorisations</h3>
+              <p class="cv-meta">Supervised remotely by Dr Beata Zjawin, <a href="https://ictqt.ug.edu.pl/">International Centre for Theory of Quantum Technologies</a>, University of Gdańsk</p>
+
+              <p>My MS thesis investigates generalised contextuality using a recently developed matrix factorisation approach. The central question is whether a given set of experimental statistics admits a noncontextual ontological model, in which operationally equivalent experimental procedures have identical representations.</p>
+
+              <p>Following Shahandeh, Yianni and Doosti <a href="#ref-1">[1]</a>, I arrange the conditional outcome probabilities of events (COPE) in a matrix <var>C</var>, with one column per preparation and one row per measurement outcome. A noncontextual model exists exactly when <span class="formula"><var>C</var> = <var>RP</var></span> for two nonnegative matrices of the same rank as <var>C</var>. In this <em>equirank nonnegative matrix factorisation</em> (ENMF), <var>P</var> describes how each preparation distributes probability over ontic states and <var>R</var> describes how measurements respond to those states.</p>
+
+              <p><strong>Thesis result.</strong> I constructed the 6 × 4 COPE matrix for the noisy qubit state discrimination scenario of <a href="https://arxiv.org/abs/2212.06856">Rossi et al.</a> (four preparations, three binary measurements). I showed that the matrix has rank three and proved that it admits no ENMF at <span class="formula">θ = π/3</span> for depolarising noise <span class="formula">ε &lt; 1/5</span>. This rules out noncontextual models with any finite number of ontic states.</p>
+
+              <p><strong>Current work.</strong> I have studied the computational cost of testing for noncontextual models of a given size <a href="#ref-2">[2]</a>. I now ask how often randomly chosen preparations and measurements yield contextual statistics <a href="#ref-3">[3]</a> and what the structure of the COPE matrix can tell us about this frequency.</p>
+              <p class="cv-links">
+                <a href="https://github.com/raj-gaurav-tripathi/ms-thesis-quantum-contextuality/blob/main/Ms-thesis_first-half-report-raj.pdf">First-half thesis report (PDF)</a>
+                <a href="https://github.com/raj-gaurav-tripathi/ms-thesis-quantum-contextuality">Thesis repository</a>
+              </p>
+              <div class="cv-refs">
+                <h4>Key references</h4>
+                <ol>
+                  <li id="ref-1">Shahandeh, Yianni and Doosti, <cite>A Unified Linear Algebraic Framework for Physical Models and Generalized Contextuality</cite>, <a href="https://arxiv.org/abs/2512.10000">arXiv:2512.10000</a>.</li>
+                  <li id="ref-2">Yianni and Shahandeh, <cite>Complexity of Contextuality</cite>, <a href="https://arxiv.org/abs/2506.09133">arXiv:2506.09133</a>.</li>
+                  <li id="ref-3">Rossi et al., <cite>Typicality of Contextuality</cite>, <a href="https://arxiv.org/abs/2510.20722">arXiv:2510.20722</a>.</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">2026</p>
+            <div>
+              <h3>Gravitational entanglement and the cosmic microwave background</h3>
+              <p class="cv-meta">Literature study following discussions with Marios Christodoulou, IQOQI Vienna</p>
+              <p>Studied whether cosmic microwave background observations can reveal entanglement between inflationary perturbation modes, given the difficulty of measuring conjugate observables.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">2025 – 2026</p>
+            <div>
+              <h3>Inflation and cosmological magnetogenesis</h3>
+              <p class="cv-meta">Supervised by Prof. Koushik Dutta, IISER Kolkata</p>
+              <p>Studied slow-roll inflation, reheating and the origin of primordial fluctuations. Reproduced the resonance conditions for magnetic field generation by scalar and axion-like ultralight dark matter and examined how finite conductivity affects field growth. <a href="https://github.com/raj-gaurav-tripathi/cosmological-magnetogenesis">Derivation notes</a></p>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="projects">
+          <div class="cv-heading-row">
+            <h2 id="projects">Selected Projects</h2>
+            <a href="notes.html">Reports and notes</a>
+          </div>
+          <article class="cv-entry">
+            <p class="cv-date">Quantum foundations</p>
+            <div>
+              <h3>Delayed-choice quantum eraser</h3>
+              <p>Analysed the experiment of Kim et al. to show why interference fringes appear in selected coincidence counts but disappear when all signal detections are combined.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">Computational physics</p>
+            <div>
+              <h3>Numerical solutions of the Schrödinger equation</h3>
+              <p>Computed bound-state energies and wavefunctions using fourth-order Runge–Kutta integration and a secant search for eigenvalues. Simulated a Gaussian wave packet in a finite well using a split-operator method and fast Fourier transforms in Python.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">Optics</p>
+            <div>
+              <h3>Fast and slow light in dispersive media</h3>
+              <p>Analysed how electromagnetically induced transparency modifies dispersion and group velocity. Studied the connection between absorption, dispersion and causality through the Kramers–Kronig relations.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date"><a href="https://github.com/raj-gaurav-tripathi/Geomagnetic-Storms/blob/main/Geomgnetic%20Storm.pdf">Project report (PDF)</a></p>
+            <div>
+              <h3>Predicting geomagnetic storms</h3>
+              <p>Coordinated a three-person project to predict the geomagnetic Dst index from NASA OMNI solar wind data. Interpreted feature rankings for the team’s XGBoost model, which achieved <var>R</var><sup>2</sup> scores of 0.81 to 0.85 across three test periods in 2024 and 2025.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">Summer 2025</p>
+            <div>
+              <h3>Summer Research Fellow, Nanophotonics Lab</h3>
+              <p>Simulated how spin and orbital angular momentum affect light scattering in plasmonic crystals.</p>
+            </div>
+          </article>
+          <article class="cv-entry">
+            <p class="cv-date">2024</p>
+            <div>
+              <h3>Research Intern, Spintronics Lab</h3>
+              <p>Measured anisotropic magnetoresistance in Permalloy thin films fabricated by electron-beam evaporation and sputtering.</p>
+            </div>
+          </article>
+        </section>
+
+        <section aria-labelledby="skills">
+          <div class="cv-heading-row"><h2 id="skills">Technical Skills</h2></div>
+          <dl>
+            <div><dt>Methods</dt><dd>Matrix factorisation, linear programming, numerical integration, Fourier analysis.</dd></div>
+            <div><dt>Computation</dt><dd>Python (NumPy, SciPy), MATLAB, Mathematica, FORM, Origin, LaTeX.</dd></div>
+            <div><dt>Experimental</dt><dd>PPMS transport measurements, electron-beam evaporation, magnetron sputtering.</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="awards">
+          <div class="cv-heading-row"><h2 id="awards">Awards &amp; Achievements</h2></div>
+          <dl>
+            <div><dt>2026</dt><dd><strong>International Physicists’ Tournament.</strong> National finalist representing IISER Kolkata.</dd></div>
+            <div><dt>2023</dt><dd><strong>Reliance Scholar.</strong> Scholarship for academic excellence.</dd></div>
+            <div><dt>2022</dt><dd><strong>JEE Advanced.</strong> All India Rank 3,339.</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="service">
+          <div class="cv-heading-row"><h2 id="service">Science Outreach &amp; Service</h2></div>
+          <dl>
+            <div><dt>2023 – present</dt><dd><strong>Ek Pahal.</strong> Run science demonstrations and tutor students in rural communities.</dd></div>
+            <div><dt>2023 – present</dt><dd><strong>Bhaktivedanta Institute.</strong> Support food distribution and community welfare.</dd></div>
+            <div><dt>2023 – 2024</dt><dd><strong>JUB.</strong> Managed budgeting, logistics and food distribution for community events.</dd></div>
+          </dl>
+        </section>
       </div>
-
-      <hr>
-
-      <h2 class="cv-heading">Technical Skills</h2>
-      <div class="cv-section">
-        <p class="cv-date">Proficiencies</p>
-        <ul>
-          <li><strong>Computation:</strong> Python, MATLAB, Mathematica, FORM, Origin, LaTeX.</li>
-          <li><strong>Mathematica applied to:</strong> linear algebra, Fourier and Laplace transforms, vector and complex analysis, ODEs/PDEs and Sturm–Liouville systems, Green's functions, group theory, probability and statistics.</li>
-          <li><strong>Instrumentation:</strong> PPMS protocols, e-beam evaporation, magnetron sputtering.</li>
-        </ul>
-      </div>
-
-      <hr>
-
-      <h2 class="cv-heading">Achievements</h2>
-      <div class="cv-section">
-        <p class="cv-date">Awards</p>
-        <ul>
-          <li><strong>National Finalist, International Physics Tournament (IPT) 2026:</strong> Representing IISER Kolkata at the national level.</li>
-          <li><strong>Winner, Qiskit Fall Fest (2024):</strong> Top position in IBM's quantum computing challenge.</li>
-          <li><strong>Reliance Scholar (2023):</strong> Scholarship for academic excellence.</li>
-          <li><strong>JEE Advanced (2022):</strong> All India Rank 3339 (top 2% of over 150,000 pre-qualified candidates).</li>
-        </ul>
-      </div>
-
-      <hr>
-
-      <h2 class="cv-heading">Service and Activities</h2>
-      <div class="cv-section">
-        <p class="cv-date">Leadership &amp; service</p>
-        <ul>
-          <li><strong>Volunteer &amp; Science Communicator, Ek Pahal (2023 – present):</strong> Live science experiments and education support for underprivileged rural students.</li>
-          <li><strong>Head of Logistics &amp; Food Distribution, JUB (2023 – 2024):</strong> Food distribution, budgeting, and logistics for large community events.</li>
-          <li><strong>Community Volunteer, Bhaktivedanta Institute (2023 – present):</strong> Food security programs and community welfare activities.</li>
-        </ul>
-      </div>
-      <div class="cv-section">
-        <p class="cv-date">Athletics</p>
-        <ul>
-          <li><strong>Campus Athletics:</strong> Completed the Independence Day Marathon (August 2025) organized by the IISER Kolkata Athletics Club.</li>
-          <li><strong>District Representative:</strong> District-level Marathon in Mirzapur (2020), representing my school at the regional level.</li>
-        </ul>
-      </div>
-
     </main>
 
     <footer class="site-footer">
